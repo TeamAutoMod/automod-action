@@ -1,0 +1,42 @@
+name: AutoMod
+description: Apply AutoMod settings from a file, send messages and run automations through the AutoMod API.
+author: AutoMod
+branding:
+  icon: shield
+  color: purple
+inputs:
+  token:
+    description: API key of the server (amk_live_...), from a repository secret.
+    required: true
+  command:
+    description: "apply-settings, send-message, run-automation or check."
+    default: apply-settings
+  file:
+    description: "apply-settings: the settings file, one key per module."
+    default: automod.json
+  dry-run:
+    description: "apply-settings: only show what would change."
+    default: "false"
+  channel-id:
+    description: "send-message: the channel, from the key's channel list."
+  message:
+    description: "send-message: plain text, or a message copied as JSON from the Message Studio."
+  automation-id:
+    description: "run-automation: the automation to run."
+  body:
+    description: "run-automation: JSON object the automation reads as the webhook body."
+  api-url:
+    description: Base URL of the API.
+    default: https://api.automod.xyz
+outputs:
+  guild-id:
+    description: The server of the key.
+  changed:
+    description: "apply-settings: modules that changed (or would change), comma separated."
+  message-url:
+    description: "send-message: link to the sent message."
+  status:
+    description: "run-automation: the result of the run."
+runs:
+  using: node24
+  main: dist/main.js

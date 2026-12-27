@@ -1,0 +1,11 @@
+{
+  "name": "@teamautomod/github-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action for the AutoMod API: settings as code, messages, automation runs",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}
